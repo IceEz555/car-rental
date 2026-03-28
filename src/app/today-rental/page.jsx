@@ -5,7 +5,9 @@ import useAuth from "@/hook/useAuth";
 
 export default function TodayRental() {
   const { loading } = useAuth("admin");
-  const today = new Date().toISOString().split("T")[0];
+  const [selectedDate, setSelectedDate] = useState(
+    new Date().toISOString().split("T")[0],
+  );
 
   const [cars, setCars] = useState([]);
   const [rentals, setRentals] = useState([]);
@@ -25,12 +27,15 @@ export default function TodayRental() {
     setCars(availableCars);
   };
 
-  const pickUpToday = rentals.filter((r) => r.rental_start_date === today);
+  const pickUpToday = rentals.filter(
+    (r) => r.rental_start_date === selectedDate,
+  );
 
-  const returnToday = rentals.filter((r) => r.rental_due_date === today);
+  const returnToday = rentals.filter((r) => r.rental_due_date === selectedDate);
 
   const rentingToday = rentals.filter(
-    (r) => r.rental_start_date <= today && r.rental_due_date >= today,
+    (r) =>
+      r.rental_start_date <= selectedDate && r.rental_due_date >= selectedDate,
   );
 
   const availableToday = cars.length - rentingToday.length;
@@ -43,7 +48,9 @@ export default function TodayRental() {
   const totalCars = cars.length;
 
   const todayRentals = rentals.filter(
-    (r) => r.rental_start_date === today || r.rental_due_date === today,
+    (r) =>
+      r.rental_start_date === selectedDate ||
+      r.rental_due_date === selectedDate,
   );
 
   useEffect(() => {
@@ -65,14 +72,17 @@ export default function TodayRental() {
       <div className="flex flex-col gap-5 ">
         <div className="flex items-center gap-3 mb-4">
           <h2 className="text-2xl font-semibold text-gray-700">Today Rental</h2>
-          <span className="inline-flex items-center gap-2 text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full">
-            📅{" "}
-            {new Date().toLocaleDateString("en-GB", {
-              day: "2-digit",
-              month: "short",
-              year: "numeric",
-            })}
-          </span>
+          <div className="relative">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm">
+              📅
+            </span>
+            <input
+              type="date"
+              value={selectedDate}
+              onChange={(e) => setSelectedDate(e.target.value)}
+              className="text-sm border border-gray-300 rounded-lg pl-8 pr-3 py-1 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-300 [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:right-0 [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+            />
+          </div>
         </div>
 
         <div className="flex items-center justify-center gap-4 w-full ">

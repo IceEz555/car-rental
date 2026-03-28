@@ -35,9 +35,7 @@ export default function Navbar() {
   return (
     <nav className="w-full bg-primary text-white shadow-md">
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
-        <a href="/today-rental" className="text-xl font-bold hover:opacity-90">
-          Car Rental System
-        </a>
+        <span className="text-lg font-bold">Car Rental System</span>
         <div className="flex gap-6 text-sm font-medium">
           {role === "admin" && (
             <>
@@ -52,6 +50,9 @@ export default function Navbar() {
               </a>
               <a href="/return" className="hover:text-gray-200">
                 Return
+              </a>
+              <a href="/today-rental" className="hover:text-gray-200">
+                Status
               </a>
 
               <button onClick={handleLogout} className="hover:text-gray-200">
