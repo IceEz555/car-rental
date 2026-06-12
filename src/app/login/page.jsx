@@ -82,8 +82,7 @@ export default function LoginPage() {
           alt="Girl in a jacket"
           className="h-60 w-auto"
         />
-      </div>
-      <div className="bg-white shadow-lg rounded-xl p-10 w-full max-w-md">
+      </div>      <div className="bg-white shadow-lg rounded-xl p-10 w-full max-w-md">
         <h1 className="text-2xl font-bold mb-6 text-center">
           Car Rental Login
         </h1>

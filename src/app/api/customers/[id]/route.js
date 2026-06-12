@@ -16,3 +16,29 @@ export async function GET(_, { params }) {
 
   return Response.json(data);
 }
+
+export async function PUT(request, { params }) {
+  const { id } = await params;
+  const body = await request.json();
+
+  const { customer_name, customer_mobile, customer_address, img_url, img_path } = body;
+
+  const { data, error } = await supabaseAdmin
+    .from("customers")
+    .update({
+      customer_name,
+      customer_mobile,
+      customer_address,
+      img_url,
+      img_path
+    })
+    .eq("user_id", id)
+    .select()
+    .single();
+
+  if (error) {
+    return Response.json({ error: error.message }, { status: 400 });
+  }
+
+  return Response.json(data);
+}

@@ -115,9 +115,10 @@ export default function ProfileModal({ isOpen, onClose, profile, onUpdated }) {
               {/* รูปโปรไฟล์ */}
               <div className="relative">
                 <img
-                  src={preview || "https://otvzencxrqxgnddwadks.supabase.co/storage/v1/object/public/customers/default.png"}
+                  src={preview || `https://ui-avatars.com/api/?name=${form.name || 'User'}&background=EBF4FF&color=1E3A8A`}
                   alt="Profile"
                   className="w-20 h-20 rounded-2xl object-cover border"
+                  onError={(e) => { e.target.src = "https://ui-avatars.com/api/?name=User&background=EBF4FF&color=1E3A8A"; }}
                 />
                 {isEditing && (
                   <label className="absolute inset-0 flex items-center justify-center bg-black/40 rounded-2xl cursor-pointer">
@@ -141,7 +142,7 @@ export default function ProfileModal({ isOpen, onClose, profile, onUpdated }) {
                     name="name"
                     value={form.name}
                     onChange={handleChange}
-                    className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                    className="w-full border border-gray-300 rounded-md px-3 py-2 text-gray-800 focus:ring-2 focus:ring-blue-400 focus:outline-none"
                   />
                 ) : (
                   <p className="text-lg text-gray-700 pb-1">{profile.name}</p>
@@ -154,7 +155,7 @@ export default function ProfileModal({ isOpen, onClose, profile, onUpdated }) {
                     name="mobile"
                     value={form.mobile}
                     onChange={handleChange}
-                    className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                    className="w-full border border-gray-300 rounded-md px-3 py-2 text-gray-800 focus:ring-2 focus:ring-blue-400 focus:outline-none"
                   />
                 ) : (
                   <p className="text-lg text-gray-700 pb-1">{profile.mobile || "-"}</p>
@@ -168,7 +169,7 @@ export default function ProfileModal({ isOpen, onClose, profile, onUpdated }) {
                     value={form.address}
                     onChange={handleChange}
                     rows={3}
-                    className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                    className="w-full border border-gray-300 rounded-md px-3 py-2 text-gray-800 focus:ring-2 focus:ring-blue-400 focus:outline-none"
                   />
                 ) : (
                   <p className="text-lg text-gray-700">{profile.address || "-"}</p>

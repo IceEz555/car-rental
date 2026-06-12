@@ -65,7 +65,6 @@ export default function RegisterPage() {
           className="h-40 w-auto"
         />
       </div>
-
       <div className="bg-white shadow-lg rounded-xl p-10 w-full max-w-md mb-10">
         <h1 className="text-2xl font-bold mb-6 text-center text-gray-800">
           Create Account
