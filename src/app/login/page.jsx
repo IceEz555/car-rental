@@ -1,16 +1,25 @@
 "use client";
 
-import { useState } from "react";
 import { supabase } from "@/utils/supabase/client";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function LoginPage() {
   const [form, setForm] = useState({
     email: "",
     password: "",
   });
+  const [registered, setRegistered] = useState(false);
+  const [loginError, setLoginError] = useState("");
 
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    if (searchParams.get("registered") === "true") {
+      setRegistered(true);
+    }
+  }, [searchParams]);
 
   function handleChange(e) {
     setForm({
@@ -21,6 +30,7 @@ export default function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoginError("");
 
     const { data, error } = await supabase.auth.signInWithPassword({
       email: form.email,
@@ -28,7 +38,13 @@ export default function LoginPage() {
     });
 
     if (error) {
-      alert(error.message);
+      if (error.message.toLowerCase().includes("email not confirmed")) {
+        setLoginError("Please confirm your email before logging in. Check your inbox.");
+      } else if (error.message.toLowerCase().includes("invalid login")) {
+        setLoginError("Incorrect email or password.");
+      } else {
+        setLoginError(error.message);
+      }
       return;
     }
 
@@ -50,10 +66,11 @@ export default function LoginPage() {
           address: customerData.customer_address,
           img: customerData.img_url,
         };
-
         localStorage.setItem("userProfile", JSON.stringify(profile));
         window.location.href = "/my-rentals";
       }
+    } else {
+      setLoginError("Account not recognized. Please contact admin.");
     }
   };
 
@@ -70,6 +87,18 @@ export default function LoginPage() {
         <h1 className="text-2xl font-bold mb-6 text-center">
           Car Rental Login
         </h1>
+
+        {registered && (
+          <div className="mb-4 px-4 py-3 bg-green-50 border border-green-200 rounded-md text-green-700 text-sm text-center">
+            Registration successful! Please log in.
+          </div>
+        )}
+
+        {loginError && (
+          <div className="mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-md text-red-600 text-sm text-center">
+            {loginError}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
@@ -112,6 +141,17 @@ export default function LoginPage() {
               Cancel
             </button>
           </div>
+
+          {/* Register link */}
+          <p className="text-center text-sm text-gray-500 mt-4">
+            Don&apos;t have an account?{" "}
+            <a
+              href="/register"
+              className="text-blue-600 hover:underline font-medium"
+            >
+              Register here
+            </a>
+          </p>
         </form>
       </div>
     </div>
